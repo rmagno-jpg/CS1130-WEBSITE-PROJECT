@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<style>
+    body {
+        font-family: "Lato", sans-serif;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        color: #e8e8e8;
+    }
+    
+    #d0 {
+        position:static;
+        width:100%;
+        max-width:600px;
+        background: linear-gradient(135deg, #e94560 0%, #d63550 100%);
+        border: 1px solid rgba(233, 69, 96, 0.6);
+        padding:20px;
+        margin: 0 auto 30px auto;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(233, 69, 96, 0.3);
+    }
+    
+    #d0 h1 {
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        margin: 10px;
+        text-align: center;
+    }
+    
+    .input-controls {
+        width:100%;
+        max-width:500px;
+        background: rgba(15, 52, 96, 0.4);
+        border: 1px solid rgba(233, 69, 96, 0.4);
+        padding:20px;
+        margin: 0 auto 30px auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    .input-controls label {
+        color: #e8e8e8;
+        font-weight: 600;
+        display: inline-block;
+        width: 150px;
+        margin-bottom: 10px;
+    }
+    
+    .input-controls input {
+        background-color: rgba(26, 26, 46, 0.8);
+        border: 1px solid rgba(233, 69, 96, 0.4);
+        color: #e8e8e8;
+        padding: 8px 12px;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        width: calc(100% - 170px);
+        max-width: 300px;
+    }
+    
+    .input-controls button {
+        background: linear-gradient(135deg, #e94560 0%, #d63550 100%);
+        color: white;
+        border: 1px solid rgba(233, 69, 96, 0.4);
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin: 10px 10px 0 0;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(233, 69, 96, 0.3);
+    }
+    
+    .input-controls button:hover {
+        background: linear-gradient(135deg, #ff5370 0%, #e94560 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(233, 69, 96, 0.5);
+    }
+    
+    table {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        background: rgba(26, 26, 46, 0.6);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    table, thead, tbody, tfoot, td {
+        border: 2px solid rgba(233, 69, 96, 0.3);
+        border-collapse: collapse;
+        padding: 12px;
+    }
+    
+    thead td {
+        background: linear-gradient(135deg, #e94560 0%, #d63550 100%);
+        color: white;
+        font-weight: 700;
+        text-align: center;
+    }
+    
+    tbody tr {
+        background: rgba(15, 52, 96, 0.3);
+        transition: background 0.3s ease;
+    }
+    
+    tbody tr:hover {
+        background: rgba(15, 52, 96, 0.5);
+    }
+    
+    tfoot td {
+        background: rgba(233, 69, 96, 0.2);
+        font-weight: 700;
+        color: #e8e8e8;
+    }
+    
+    .ndata {
+        text-align: right;
+    }
+    
+    #gross-total, #deduct-total, #net-total {
+        text-align: right;
+        color: #e94560;
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+    
+    .links-container {
+        text-align: center;
+        margin-top: 30px;
+    }
+    
+    .links-container a {
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #e94560 0%, #d63550 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(233, 69, 96, 0.3);
+        border: 1px solid rgba(233, 69, 96, 0.4);
+        display: inline-block;
+    }
+    
+    .links-container a:hover {
+        background: linear-gradient(135deg, #ff5370 0%, #e94560 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(233, 69, 96, 0.5);
+    }
+</style>
+
+<body>
+    <div id = "d0">
+        <h1> The Payroll Program </h1>
+    </div>
+    
+    <div id="d1" class="input-controls">
+        <label for="name">Employee Name:</label>
+        <input id="name" name="name" type="text" value="New Employee">
+        <br>
+        <label for="days_worked">Days Worked:</label>
+        <input id="days_worked" name="days_worked" type="number" value="5">
+        <br>
+        <label for="daily_rate">Daily Rate:</label>
+        <input id="daily_rate" name="daily_rate" type="number" value="100.00">
+        <br>
+        <label for="deduct">Deduction Amount:</label>
+        <input id="deduct" name="deduct" type="number" value="50.00">
+
+        <br>
+        <button onclick="addEmployee()"> + Add Employee</button>
+        <button onclick="deleteEmployee()"> - Delete by No.</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <td>Emp. No.</td>
+                <td>Employee Name</td>
+                <td>Days Worked</td>
+                <td>Daily Rate</td>
+                <td>Gross Pay</td>
+                <td>Deductions</td>
+                <td>Net Pay</td>
+            </tr>
+        </thead>
+        <tbody id="payroll-body">
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>Total</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td id="gross-total" class="ndata">0.00</td>
+                <td id="deduct-total" class="ndata">0.00</td>
+                <td id="net-total" class="ndata">0.00</td>
+            </tr>
+        </tfoot>
+    </table>
+    <br><br>
+    <div class="links-container">
+        <a href = "homepage.html"> Back to Home Page </a>
+    </div>
+
+    <script>
+        function getNumberValue(id) {
+            const value = parseFloat(document.getElementById(id).value);
+            return isNaN(value) ? 0 : value;
+        }
+
+        function updateTotals() {
+            const tableBody = document.getElementById('payroll-body');
+            const rows = tableBody.getElementsByTagName('tr');
+
+            let totalGross = 0;
+            let totalDeductions = 0;
+            let totalNet = 0;
+
+            for (let i = 0; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName('td');
+                
+                const gross = parseFloat(cells[4].textContent) || 0;
+                const deduct = parseFloat(cells[5].textContent) || 0;
+                const net = parseFloat(cells[6].textContent) || 0;
+
+                totalGross += gross;
+                totalDeductions += deduct;
+                totalNet += net;
+            }
+
+            document.getElementById('gross-total').textContent = totalGross.toFixed(2);
+            document.getElementById('deduct-total').textContent = totalDeductions.toFixed(2);
+            document.getElementById('net-total').textContent = totalNet.toFixed(2);
+        }
+
+        function addEmployee() {
+            const name = document.getElementById('name').value;
+            const daysWorked = getNumberValue('days_worked');
+            const dailyRate = getNumberValue('daily_rate');
+            const deduction = getNumberValue('deduct');
+
+            const grossPay = daysWorked * dailyRate;
+            const netPay = grossPay - deduction;
+            const tableBody = document.getElementById('payroll-body');
+            const nextEmpNo = tableBody.getElementsByTagName('tr').length + 1;
+            const newRow = tableBody.insertRow();
+            const values = [
+                nextEmpNo,
+                name,
+                daysWorked.toFixed(0),
+                dailyRate.toFixed(2),
+                grossPay.toFixed(2),
+                deduction.toFixed(2),
+                netPay.toFixed(2)
+            ];
+
+            for (let i = 0; i < values.length; i++) {
+                const newCell = newRow.insertCell(i);
+                newCell.textContent = values[i];
+                
+                if (i !== 1) { 
+                    newCell.classList.add('ndata');
+                }
+            }
+
+            updateTotals();
+        }
+
+        function deleteEmployee() {
+            const lineNumber = parseInt(prompt("Enter the Employee No. (Line Number) to delete:"), 10);
+
+            const tableBody = document.getElementById('payroll-body');
+            const rows = tableBody.getElementsByTagName('tr');
+            const rowIndexToDelete = lineNumber - 1; 
+
+            if (rowIndexToDelete >= 0 && rowIndexToDelete < rows.length) {
+                tableBody.deleteRow(rowIndexToDelete);
+                
+                for (let i = 0; i < rows.length; i++) {
+                    rows[i].cells[0].textContent = i + 1;
+                }
+
+                updateTotals();
+        }
+    }   
+        
+        updateTotals(); 
+    </script>
+
+</body>
+
+</html>
